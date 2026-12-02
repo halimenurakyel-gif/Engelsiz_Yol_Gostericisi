@@ -5,7 +5,7 @@ Adımlar:
   1. Gaussian bulanıklaştırma   -> gürültü azaltma
   2. CLAHE (LAB uzayında L kanalı) -> ışık/gölge farklarını dengeleme
   3. HSV eşikleme               -> sarı renkli bölgeleri ayırma
-  4. Morfolojik açma + kapama   -> küçük gürültüleri silme, boşlukları doldurma
+  4. Morfolojik kapama + açma   -> kabartma boşluklarını doldurma, gürültü silme
   5. Kontur analizi             -> küçük parçaları eleme, sarı yüzeyin parça
                                    sayısı ve kapladığı alanı ölçme (süreklilik ipucu)
 
@@ -29,7 +29,7 @@ import numpy as np
 RESIM_UZANTILARI = {".jpg", ".jpeg", ".png", ".bmp"}
 
 # Sarı için HSV aralığı (OpenCV'de H: 0-179). Kendi verinize göre ayarlayın.
-VARSAYILAN_ALT = (15, 70, 70)
+VARSAYILAN_ALT = (12, 50, 100)   # solmuş sarıyı da yakalamak için S düşük tutuldu
 VARSAYILAN_UST = (40, 255, 255)
 
 
@@ -50,11 +50,12 @@ def hsv_maske(img, alt, ust):
     return cv2.inRange(hsv, np.array(alt), np.array(ust))
 
 
-def morfoloji(maske, k=5):
-    cekirdek = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
-    acik = cv2.morphologyEx(maske, cv2.MORPH_OPEN, cekirdek, iterations=1)   # gürültü sil
-    kapali = cv2.morphologyEx(acik, cv2.MORPH_CLOSE, cekirdek, iterations=2)  # boşluk doldur
-    return kapali
+def morfoloji(maske, k_kapa=9, k_ac=5):
+    """Önce kapama (kabartmalar arasındaki boşlukları doldurur), sonra açma (küçük gürültüyü siler)."""
+    kapa = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k_kapa, k_kapa))
+    ac = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k_ac, k_ac))
+    kapali = cv2.morphologyEx(maske, cv2.MORPH_CLOSE, kapa, iterations=2)
+    return cv2.morphologyEx(kapali, cv2.MORPH_OPEN, ac, iterations=1)
 
 
 def kontur_filtre(maske, min_oran=0.002):

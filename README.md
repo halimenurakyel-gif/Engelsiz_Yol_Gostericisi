@@ -13,6 +13,22 @@ kamerasıyla tespit edip kullanıcıya sesli uyarı veren bir sistem.
 - **Ön işleme:** Gaussian bulanıklaştırma, CLAHE, HSV eşikleme, morfolojik işlemler
 - **Cihaz:** Model doğrudan telefonda çalışır (TFLite)
 
+## Güncel Sonuçlar
+
+Açık veri seti: sefa, "tactile" (Roboflow Universe, 523 görüntü, CC BY 4.0).
+Aşağıdaki değerler modelin eğitimde hiç görmediği **test bölümünde (52 görüntü)** ölçülmüştür.
+
+| Yöntem | Ort. piksel IoU | Medyan IoU | IoU < 0,5 olan görüntü | Süre (ms/görüntü)* |
+|---|---|---|---|---|
+| Klasik hat (Gaussian + CLAHE + HSV + morfoloji) | 0,665 | 0,733 | %17,3 | 15,6 |
+| YOLO11n-seg (50 tur) | **0,940** | **0,974** | **%0** | 20,2 |
+
+YOLO11n-seg test metrikleri (maske): mAP@0.5 = 0,835 · mAP@0.5:0.95 = 0,784 · Precision = 0,942 · Recall = 0,820
+
+\* Dizüstü bilgisayar, NVIDIA RTX 4050. Telefon ölçümleri sonraki aşamada eklenecek.
+
+Ayrıntılar: `08_sonuclar/tactile_y11n/` (`ozet.csv`, `karsilastirma.csv`), ön işleme adım görselleri: `ciktilar/onisleme/`
+
 ## Klasör Yapısı
 
 | Klasör | İçerik | GitHub'da |
@@ -22,36 +38,44 @@ kamerasıyla tespit edip kullanıcıya sesli uyarı veren bir sistem.
 | `02_ham_video/` | Sahada çekilen videolar | Hayır (büyük) |
 | `03_kareler/` | Videolardan çıkarılan kareler | Hayır (büyük) |
 | `04_etiketli/` | Etiketlenmiş veri | Hayır (büyük) |
-| `06_kod/` | Ön işleme, eğitim ve test kodları | Evet |
+| `06_kod/` | Ön işleme, eğitim, değerlendirme ve karşılaştırma kodları | Evet |
+| `08_sonuclar/` | Test metrikleri ve karşılaştırma tabloları | Evet |
+| `ciktilar/` | Ön işleme adım görselleri | Evet |
 
-Büyük veri dosyaları Google Drive'da tutulmaktadır.
+Büyük veri dosyaları ve model ağırlıkları Google Drive'da tutulmaktadır.
 
 ## Kurulum
 
 ```bash
+conda create -n yolo python=3.12
+conda activate yolo
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
 pip install -r requirements.txt
 ```
 
 ## Kullanım
 
-Videolardan kare çıkarma (bulanık ve tekrar eden kareler otomatik elenir):
+| Adım | Komut |
+|---|---|
+| Videolardan kare çıkarma | `python kareleri_cikar.py --aralik 1.0` |
+| Ön işleme (adım panelleri) | `python 06_kod/onisleme.py --girdi <resim veya klasör>` |
+| Ön işlemeyi etiketlerle ölçme (IoU) | `python 06_kod/onisleme_degerlendir.py --veri 00_hazir_veri/tactile --bolum test` |
+| YOLO eğitimi + test değerlendirmesi | `python 06_kod/egit.py --veri 00_hazir_veri/tactile --ad tactile_y11n --epochs 50` |
+| Yalnızca test değerlendirmesi | `python 06_kod/degerlendir.py --ad tactile_y11n --veri 00_hazir_veri/tactile` |
+| Klasik hat ile YOLO karşılaştırması | `python 06_kod/karsilastir.py --ad tactile_y11n --veri 00_hazir_veri/tactile` |
 
-```bash
-python kareleri_cikar.py --aralik 1.0
-```
-
-Çıktı: `03_kareler/<video_adı>/` klasörleri ve kare kaynaklarını listeleyen `kare_listesi.csv`.
-Eğitim ve test kümeleri bu liste kullanılarak **video bazında** ayrılır; böylece aynı sahne
-hem eğitimde hem testte yer almaz.
+Saha verisinde eğitim ve test kümeleri `kare_listesi.csv` kullanılarak **video/güzergâh bazında**
+ayrılır; böylece aynı sahne hem eğitimde hem testte yer almaz.
 
 ## İlerleme
 
 - [x] Yöntem seçimi (SAM 3 → YOLO) ve tek telefon mimarisi
 - [x] Etiketleme kılavuzu
 - [x] Kare çıkarma betiği
+- [x] Ön işleme hattı ve etiketli veriyle ölçülmesi
+- [x] YOLO segmentasyon eğitimi (açık veri) ve klasik hatla karşılaştırma
 - [ ] Saha veri toplama
-- [ ] Etiketleme
-- [ ] Ön işleme hattı
-- [ ] YOLO eğitimi
-- [ ] Telefon uygulaması ve sesli uyarı
+- [ ] Etiketleme (yüzey: çokgen, engel: kutu)
+- [ ] Saha verisiyle eğitim ve engel/hasar sınıfları
+- [ ] Telefon uygulaması (TFLite) ve sesli uyarı
 - [ ] Gerçek dünya testi

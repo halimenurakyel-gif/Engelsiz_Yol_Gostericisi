@@ -1,0 +1,2 @@
+deney,agirlik_dosyasi,degerlendirme_bolumu,kutu_mAP50,kutu_mAP50_95,maske_mAP50,maske_mAP50_95,maske_precision,maske_recall,cikarim_ms_goruntu
+tactile_y11n,runs\segment\07_modeller\tactile_y11n\weights\best.pt,test,0.8611,0.782,0.8351,0.7836,0.9415,0.8197,7.15
