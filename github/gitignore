@@ -1,0 +1,31 @@
+# Büyük veri dosyaları GitHub'a yüklenmez (Google Drive'da tutulur)
+00_hazir_veri/
+02_ham_video/
+03_kareler/
+04_etiketli/
+05_veri_seti/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.3gp
+
+# Model ağırlıkları ve eğitim çıktıları
+07_modeller/
+runs/
+*.pt
+*.onnx
+*.tflite
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
