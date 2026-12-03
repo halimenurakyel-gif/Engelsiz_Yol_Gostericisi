@@ -1,0 +1,2 @@
+deney,model,agirlik_dosyasi,epoch,egitim_suresi_dk,degerlendirme_bolumu,kutu_mAP50,kutu_mAP50_95,maske_mAP50,maske_mAP50_95,maske_precision,maske_recall
+birlesik_y11n,yolo11n-seg.pt,C:\Users\Admin\Desktop\Engelsiz_Yol_Gostericisi\runs\segment\07_modeller\birlesik_y11n\weights\best.pt,50,43.5,test,0.9397,0.8627,0.9321,0.8758,0.975,0.9122
