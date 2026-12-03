@@ -23,9 +23,11 @@ Her kaynağın kendi train / valid / test ayrımı korundu (sızıntı yok).
 
 | Kaynak | Train | Valid | Test | Toplam |
 |---|---|---|---|---|
-| sarı ("tactile", Roboflow Universe) | 366 | 105 | 52 | 523 |
-| gri ("Tactile path detection", Roboflow Universe) | 1362 | 131 | 66 | 1559 |
+| sarı — sefa, "tactile" (Roboflow Universe, CC BY 4.0) | 366 | 105 | 52 | 523 |
+| gri — yodahe-leykun, "Tactile path detection" v4 (Roboflow Universe, CC BY 4.0) | 1362 | 131 | 66 | 1559 |
 | **Toplam** | **1728** | **236** | **118** | **2082** |
+
+Gri veri setinin v4 sürümünde eğitim görüntüleri Roboflow tarafından çoğaltılmıştır (90° döndürme, örnek başına 3 çıktı; kaynakta 714 özgün görüntü). Valid ve test bölümlerinde çoğaltma yoktur.
 
 YOLO11n-seg, 50 tur (eğitim süresi ≈ 44 dk). Değerler eğitimde hiç görülmeyen **test bölümünde (118 görüntü)** ölçülmüştür:
 
