@@ -15,6 +15,37 @@ kamerasıyla tespit edip kullanıcıya sesli uyarı veren bir sistem.
 
 ## Güncel Sonuçlar
 
+### Birleşik model (`birlesik_y11n`) — güncel model
+
+İki açık veri seti `06_kod/veri_birlestir.py` ile tek veri setinde birleştirildi. Tüm sınıflar tek
+sınıfa (`yuzey`) eşlendi; böylece model, rengi ne olursa olsun (sarı, gri) hissedilebilir yüzeyi bulur.
+Her kaynağın kendi train / valid / test ayrımı korundu (sızıntı yok).
+
+| Kaynak | Train | Valid | Test | Toplam |
+|---|---|---|---|---|
+| sarı ("tactile", Roboflow Universe) | 366 | 105 | 52 | 523 |
+| gri ("Tactile path detection", Roboflow Universe) | 1362 | 131 | 66 | 1559 |
+| **Toplam** | **1728** | **236** | **118** | **2082** |
+
+YOLO11n-seg, 50 tur (eğitim süresi ≈ 44 dk). Değerler eğitimde hiç görülmeyen **test bölümünde (118 görüntü)** ölçülmüştür:
+
+| Metrik | Kutu | Maske |
+|---|---|---|
+| mAP@0.5 | 0,940 | **0,932** |
+| mAP@0.5:0.95 | 0,863 | **0,876** |
+| Precision | – | **0,975** |
+| Recall | – | **0,912** |
+
+Ayrıntılar: `08_sonuclar/birlesik_y11n/ozet.csv`
+
+**Saha denemesi:** Birleşik modelin 7 fotoğraf üzerindeki tahminleri (yeşil maske, parça sayısı,
+"KESİNTİ OLABİLİR" / "YÜZEY YOK" uyarıları, süre) `ciktilar/tahmin/` klasöründedir.
+
+> Not: Birleşik modelin test kümesi (118 görüntü) ilk modelinkinden (52 görüntü) farklıdır;
+> iki modelin sayıları birebir karşılaştırma değil, genel gidişatı gösterir.
+
+### İlk model (`tactile_y11n`) ve klasik hatla karşılaştırma
+
 Açık veri seti: sefa, "tactile" (Roboflow Universe, 523 görüntü, CC BY 4.0).
 Aşağıdaki değerler modelin eğitimde hiç görmediği **test bölümünde (52 görüntü)** ölçülmüştür.
 
@@ -40,7 +71,7 @@ Ayrıntılar: `08_sonuclar/tactile_y11n/` (`ozet.csv`, `karsilastirma.csv`), ön
 | `04_etiketli/` | Etiketlenmiş veri | Hayır (büyük) |
 | `06_kod/` | Ön işleme, eğitim, değerlendirme ve karşılaştırma kodları | Evet |
 | `08_sonuclar/` | Test metrikleri ve karşılaştırma tabloları | Evet |
-| `ciktilar/` | Ön işleme adım görselleri | Evet |
+| `ciktilar/` | Ön işleme adım görselleri (`onisleme/`) ve model tahminleri (`tahmin/`) | Evet |
 
 Büyük veri dosyaları ve model ağırlıkları Google Drive'da tutulmaktadır.
 
@@ -63,6 +94,13 @@ pip install -r requirements.txt
 | YOLO eğitimi + test değerlendirmesi | `python 06_kod/egit.py --veri 00_hazir_veri/tactile --ad tactile_y11n --epochs 50` |
 | Yalnızca test değerlendirmesi | `python 06_kod/degerlendir.py --ad tactile_y11n --veri 00_hazir_veri/tactile` |
 | Klasik hat ile YOLO karşılaştırması | `python 06_kod/karsilastir.py --ad tactile_y11n --veri 00_hazir_veri/tactile` |
+| Veri setlerini birleştirme | `python 06_kod/veri_birlestir.py --cikti 00_hazir_veri/birlesik --kaynak sari=<zip veya klasör> --kaynak gri=<zip veya klasör>` |
+| Birleşik model eğitimi | `python 06_kod/egit.py --veri 00_hazir_veri/birlesik --ad birlesik_y11n --epochs 50` |
+| Modeli fotoğraf / klasör / video üzerinde çalıştırma | `python 06_kod/tahmin.py --ad birlesik_y11n --kaynak <dosya veya klasör>` |
+| Canlı kamera demosu (çıkmak için `q`) | `python 06_kod/tahmin.py --ad birlesik_y11n --kaynak 0` |
+
+`tahmin.py` seçenekleri: `--guven 0.4` (güven eşiği), `--goster` (sonucu pencerede göster),
+`--model <best.pt yolu>` (`--ad` yerine doğrudan ağırlık dosyası). Çıktılar `ciktilar/tahmin/` klasörüne kaydedilir.
 
 Saha verisinde eğitim ve test kümeleri `kare_listesi.csv` kullanılarak **video/güzergâh bazında**
 ayrılır; böylece aynı sahne hem eğitimde hem testte yer almaz.
@@ -74,6 +112,8 @@ ayrılır; böylece aynı sahne hem eğitimde hem testte yer almaz.
 - [x] Kare çıkarma betiği
 - [x] Ön işleme hattı ve etiketli veriyle ölçülmesi
 - [x] YOLO segmentasyon eğitimi (açık veri) ve klasik hatla karşılaştırma
+- [x] İki açık veri setinin birleştirilmesi ve birleşik model eğitimi (sarı + gri yüzey)
+- [x] Tahmin betiği (fotoğraf, video, canlı kamera) ve ilk saha denemesi
 - [ ] Saha veri toplama
 - [ ] Etiketleme (yüzey: çokgen, engel: kutu)
 - [ ] Saha verisiyle eğitim ve engel/hasar sınıfları
