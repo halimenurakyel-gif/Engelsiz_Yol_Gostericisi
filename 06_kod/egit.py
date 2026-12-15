@@ -1,5 +1,5 @@
 """
-Engelsiz Yol Göstericisi - YOLO segmentasyon eğitimi
+Engelsiz Yol Göstericisi - YOLO eğitimi (segmentasyon ya da engel tespiti)
 
 - Roboflow'dan inen data.yaml'daki göreli yolları (../train/images) düzeltir
 - YOLO segmentasyon modelini (varsayılan: yolo11n-seg) eğitir
@@ -9,6 +9,7 @@ Engelsiz Yol Göstericisi - YOLO segmentasyon eğitimi
 Kullanım (Anaconda Prompt'ta, "conda activate yolo" sonrası, proje ana dizinindeyken):
     python 06_kod/egit.py --veri 00_hazir_veri/tactile --ad tactile_y11n
     python 06_kod/egit.py --veri 00_hazir_veri/tactile --model yolo26n-seg.pt --ad tactile_y26n
+    python 06_kod/egit.py --veri 00_hazir_veri/engel --model yolo11n.pt --ad engel_y11n   (kutu / engel)
 
 Hızlı deneme için:  --epochs 5
 """
@@ -93,17 +94,30 @@ def main():
         "degerlendirme_bolumu": bolum,
         "kutu_mAP50": round(float(m.box.map50), 4),
         "kutu_mAP50_95": round(float(m.box.map), 4),
-        "maske_mAP50": round(float(m.seg.map50), 4),
-        "maske_mAP50_95": round(float(m.seg.map), 4),
-        "maske_precision": round(float(m.seg.mp), 4),
-        "maske_recall": round(float(m.seg.mr), 4),
+        "kutu_precision": round(float(m.box.mp), 4),
+        "kutu_recall": round(float(m.box.mr), 4),
     }
+    seg = getattr(m, "seg", None)          # yalnızca segmentasyon modellerinde var
+    if seg is not None:
+        sonuc.update({
+            "maske_mAP50": round(float(seg.map50), 4),
+            "maske_mAP50_95": round(float(seg.map), 4),
+            "maske_precision": round(float(seg.mp), 4),
+            "maske_recall": round(float(seg.mr), 4),
+        })
     cikti = Path("08_sonuclar") / a.ad
     cikti.mkdir(parents=True, exist_ok=True)
     with open(cikti / "ozet.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(sonuc))
         w.writeheader()
         w.writerow(sonuc)
+
+    # Sınıf bazında başarı (engel modelinde hangi sınıfın zayıf olduğunu raporlamak için)
+    with open(cikti / "sinif_basari.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["sinif", "kutu_AP50", "kutu_AP50_95"])
+        for i, c in enumerate(m.box.ap_class_index):
+            w.writerow([m.names[int(c)], round(float(m.box.ap50[i]), 4), round(float(m.box.ap[i]), 4)])
 
     print("\n===== SONUÇ =====")
     for k, v in sonuc.items():

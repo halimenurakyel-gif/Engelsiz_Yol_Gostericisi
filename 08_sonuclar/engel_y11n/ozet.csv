@@ -1,0 +1,2 @@
+deney,agirlik_dosyasi,degerlendirme_bolumu,kutu_mAP50,kutu_mAP50_95,kutu_precision,kutu_recall,cikarim_ms_goruntu
+engel_y11n,runs\detect\07_modeller\engel_y11n\weights\best.pt,test,0.6051,0.3616,0.7447,0.5167,4.79

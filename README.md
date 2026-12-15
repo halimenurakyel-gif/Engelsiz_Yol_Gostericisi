@@ -100,6 +100,10 @@ pip install -r requirements.txt
 | Birleşik model eğitimi | `python 06_kod/egit.py --veri 00_hazir_veri/birlesik --ad birlesik_y11n --epochs 50` |
 | Modeli fotoğraf / klasör / video üzerinde çalıştırma | `python 06_kod/tahmin.py --ad birlesik_y11n --kaynak <dosya veya klasör>` |
 | Canlı kamera demosu (çıkmak için `q`) | `python 06_kod/tahmin.py --ad birlesik_y11n --kaynak 0` |
+| Engel veri setlerini birleştirme (4 sınıf, kutu) | `python 06_kod/engel_veri_birlestir.py --cikti 00_hazir_veri/engel --kaynak blindspot=<zip> --kaynak mendeley=<klasör> --kaynak kilavuz_engel=<zip>` |
+| Engel modeli eğitimi | `python 06_kod/egit.py --veri 00_hazir_veri/engel --model yolo11n.pt --ad engel_y11n` |
+| Saha verisini güzergâh bazında ayırma | `python 06_kod/saha/guzergah_bol.py --girdi <Roboflow export> --gorev yuzey --test <no>` |
+| Engel modelini saha testinde ölçme | `python 06_kod/degerlendir.py --ad engel_y11n --veri 04_etiketli/saha_engel --sonuc-ad engel_y11n_saha` |
 
 `tahmin.py` seçenekleri: `--guven 0.4` (güven eşiği), `--goster` (sonucu pencerede göster),
 `--model <best.pt yolu>` (`--ad` yerine doğrudan ağırlık dosyası). Çıktılar `ciktilar/tahmin/` klasörüne kaydedilir.

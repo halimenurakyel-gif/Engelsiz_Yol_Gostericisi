@@ -29,3 +29,6 @@ venv/
 Thumbs.db
 desktop.ini
 ~$*
+
+# Saha tahmin görselleri (185 görüntü, plaka/kişi içerebilir; şekil ve özet dosyaları yüklenir)
+08_sonuclar/saha_tahmin/goruntuler/

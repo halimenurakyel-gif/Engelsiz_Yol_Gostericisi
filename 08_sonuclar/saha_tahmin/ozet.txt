@@ -1,0 +1,15 @@
+SAHA DENEMESİ (nitel, etiketsiz)
+Görüntü sayısı: 185
+
+Koşul    | n   | yüzey bulunan % | ort. yüzey alanı % | ort. engel/görüntü
+gunduz   | 142 |            72.5 |              23.42 | 0.27
+gece     |  39 |            89.7 |              29.17 | 0.72
+kar      |   4 |           100.0 |              10.07 | 4.00
+Toplam tespit: {'arac': 25, 'insan': 12, 'engel': 28, 'zemin_hasari': 18}
+
+GPU (RTX 4050) süre/görüntü: yüzey 52.5 ms, engel 42.2 ms, iki model 94.7 ms
+CPU süre/görüntü: yüzey 174.9 ms, engel 136.3 ms, iki model 311.2 ms (≈ 3.2 FPS)
+ONNX yuzey: 11.7 MB, CPU 496.4 ms/görüntü  (runs\segment\07_modeller\birlesik_y11n\weights\best.onnx)
+ONNX engel: 10.7 MB, CPU 371.5 ms/görüntü  (runs\detect\07_modeller\engel_y11n\weights\best.onnx)
+
+Şekil: 20261204_144456.jpg, 20261204_144526.jpg, 20261204_205533.jpg, 20261204_205536_k0015.jpg, kar_20261208_02.jpg, kar_20261208_01.jpg

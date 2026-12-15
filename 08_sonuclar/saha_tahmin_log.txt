@@ -1,0 +1,96 @@
+185 görüntü işlenecek
+  20/185
+  40/185
+  60/185
+  80/185
+  100/185
+  120/185
+  140/185
+  160/185
+  180/185
+Ultralytics 8.4.225  Python-3.12.16 torch-2.14.1+cu130 CPU (12th Gen Intel Core i5-12450HX)
+ ProTip: Export to OpenVINO format for best performance on Intel hardware. Learn more at https://docs.ultralytics.com/integrations/openvino
+YOLO11n-seg summary (fused): 114 layers, 2,849,467 parameters, 0 gradients, 9.7 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'runs\segment\07_modeller\birlesik_y11n\weights\best.pt' with input shape (1, 3, 640, 640) BCHW and output shape(s) ((1, 37, 8400), (1, 32, 160, 160)) (5.8 MB)
+[31m[1mrequirements:[0m Ultralytics requirements ['onnx>=1.12.0,<2.0.0', 'onnxruntime', 'onnxslim>=0.1.82'] not found, attempting AutoUpdate...
+Collecting onnx<2.0.0,>=1.12.0
+  Downloading onnx-1.23.2-cp312-abi3-win_amd64.whl.metadata (8.7 kB)
+Collecting onnxruntime
+  Downloading onnxruntime-1.32.0-cp312-cp312-win_amd64.whl.metadata (6.1 kB)
+Collecting onnxslim>=0.1.82
+  Downloading onnxslim-0.1.100-py3-none-any.whl.metadata (13 kB)
+Requirement already satisfied: numpy>=1.23.2 in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnx<2.0.0,>=1.12.0) (2.5.4)
+Collecting protobuf>=6.31.1 (from onnx<2.0.0,>=1.12.0)
+  Downloading protobuf-7.37.0-cp310-abi3-win_amd64.whl.metadata (587 bytes)
+Requirement already satisfied: typing_extensions>=4.7.1 in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnx<2.0.0,>=1.12.0) (4.16.0)
+Collecting ml_dtypes>=0.5.4 (from onnx<2.0.0,>=1.12.0)
+  Downloading ml_dtypes-0.7.0-cp312-cp312-win_amd64.whl.metadata (11 kB)
+Collecting flatbuffers (from onnxruntime)
+  Downloading flatbuffers-26.12.11-py3-none-any.whl.metadata (937 bytes)
+Requirement already satisfied: packaging in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime) (26.3)
+Collecting colorama (from onnxslim>=0.1.82)
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Requirement already satisfied: sympy>=1.13.3 in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxslim>=0.1.82) (1.14.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from sympy>=1.13.3->onnxslim>=0.1.82) (1.3.0)
+Downloading onnx-1.23.2-cp312-abi3-win_amd64.whl (7.9 MB)
+   ---------------------------------------- 7.9/7.9 MB 4.3 MB/s  0:00:02
+Downloading onnxruntime-1.32.0-cp312-cp312-win_amd64.whl (16.7 MB)
+   ---------------------------------------- 16.7/16.7 MB 8.0 MB/s  0:00:02
+Downloading onnxslim-0.1.100-py3-none-any.whl (250 kB)
+Downloading ml_dtypes-0.7.0-cp312-cp312-win_amd64.whl (463 kB)
+Downloading protobuf-7.37.0-cp310-abi3-win_amd64.whl (473 kB)
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading flatbuffers-26.12.11-py3-none-any.whl (30 kB)
+Installing collected packages: flatbuffers, protobuf, ml_dtypes, colorama, onnxruntime, onnx, onnxslim
+
+Successfully installed colorama-0.4.6 flatbuffers-26.12.11 ml_dtypes-0.7.0 onnx-1.23.2 onnxruntime-1.32.0 onnxslim-0.1.100 protobuf-7.37.0
+
+[31m[1mrequirements:[0m AutoUpdate success  35.2s
+WARNING [31m[1mrequirements:[0m [1mRestart runtime or rerun command for updates to take effect[0m
+
+
+[34m[1mONNX:[0m starting export with onnx 1.23.2 opset 18...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.100...
+[34m[1mONNX:[0m export success  40.8s, saved as 'runs\segment\07_modeller\birlesik_y11n\weights\best.onnx' (11.1 MB)
+
+Export complete (41.8s)
+Results saved to [1mC:\Users\Admin\Desktop\Engelsiz_Yol_Gostericisi\runs\segment\07_modeller\birlesik_y11n\weights\best.onnx[0m
+Predict:         yolo predict task=segment model=runs\segment\07_modeller\birlesik_y11n\weights\best.onnx imgsz=640 
+Validate:        yolo val task=segment model=runs\segment\07_modeller\birlesik_y11n\weights\best.onnx imgsz=640 data=00_hazir_veri\birlesik\data_duzeltilmis.yaml 
+Visualize:       https://netron.app
+Loading runs\segment\07_modeller\birlesik_y11n\weights\best.onnx for ONNX Runtime inference...
+Using ONNX Runtime 1.32.0 with CPUExecutionProvider
+Ultralytics 8.4.225  Python-3.12.16 torch-2.14.1+cu130 CPU (12th Gen Intel Core i5-12450HX)
+YOLO11n summary (fused): 101 layers, 2,597,780 parameters, 0 gradients, 6.4 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'runs\detect\07_modeller\engel_y11n\weights\best.pt' with input shape (1, 3, 640, 640) BCHW and output shape(s) (1, 8, 8400) (5.3 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.23.2 opset 18...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.100...
+[34m[1mONNX:[0m export success  3.6s, saved as 'runs\detect\07_modeller\engel_y11n\weights\best.onnx' (10.2 MB)
+
+Export complete (4.8s)
+Results saved to [1mC:\Users\Admin\Desktop\Engelsiz_Yol_Gostericisi\runs\detect\07_modeller\engel_y11n\weights\best.onnx[0m
+Predict:         yolo predict task=detect model=runs\detect\07_modeller\engel_y11n\weights\best.onnx imgsz=640 
+Validate:        yolo val task=detect model=runs\detect\07_modeller\engel_y11n\weights\best.onnx imgsz=640 data=00_hazir_veri\engel\data_duzeltilmis.yaml 
+Visualize:       https://netron.app
+Loading runs\detect\07_modeller\engel_y11n\weights\best.onnx for ONNX Runtime inference...
+Using ONNX Runtime 1.32.0 with CPUExecutionProvider
+SAHA DENEMESİ (nitel, etiketsiz)
+Görüntü sayısı: 185
+
+Koşul    | n   | yüzey bulunan % | ort. yüzey alanı % | ort. engel/görüntü
+gunduz   | 142 |            72.5 |              23.42 | 0.27
+gece     |  39 |            89.7 |              29.17 | 0.72
+kar      |   4 |           100.0 |              10.07 | 4.00
+Toplam tespit: {'arac': 25, 'insan': 12, 'engel': 28, 'zemin_hasari': 18}
+
+GPU (RTX 4050) süre/görüntü: yüzey 52.5 ms, engel 42.2 ms, iki model 94.7 ms
+CPU süre/görüntü: yüzey 174.9 ms, engel 136.3 ms, iki model 311.2 ms (≈ 3.2 FPS)
+ONNX yuzey: 11.7 MB, CPU 496.4 ms/görüntü  (runs\segment\07_modeller\birlesik_y11n\weights\best.onnx)
+ONNX engel: 10.7 MB, CPU 371.5 ms/görüntü  (runs\detect\07_modeller\engel_y11n\weights\best.onnx)
+
+Şekil: 20261204_144456.jpg, 20261204_144526.jpg, 20261204_205533.jpg, 20261204_205536_k0015.jpg, kar_20261208_02.jpg, kar_20261208_01.jpg
+
+-> 08_sonuclar\saha_tahmin

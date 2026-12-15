@@ -1,0 +1,33 @@
+
+[obstacle] C:\Users\Admin\Downloads\Obstacle_yolo928.v1-v1.yolov11.zip
+   ashcan                       -> engel
+   bicycle                      -> arac
+   bus                          -> arac
+   car                          -> arac
+   dog                          -> engel
+   fire_hydrant                 -> engel
+   motorbike                    -> arac
+   person                       -> insan
+   pole                         -> engel
+   reflective_cone              -> engel
+   spherical_roadblock          -> engel
+   stop_sign                    -> engel
+   tricycle                     -> arac
+   truck                        -> arac
+   warning_column               -> engel
+   ATLANAN sınıflar: GreenCircular, GreenLeft, GreenRight, GreenStraight, RedCircular, RedLeft, RedRight, RedStraight, YellowCircular
+   Kaynakta valid yok -> train'in %10'u (her biri için) ayrılıyor
+
+[mendeley] C:\Users\Admin\Downloads\Obstacles Avoidance Assistance for Visually Impair.zip
+   bump                         -> zemin_hasari
+   fence                        -> engel
+   hole                         -> zemin_hasari
+   pole                         -> engel
+   Kaynakta test yok -> train'in %10'u (her biri için) ayrılıyor
+
+Birleşik engel veri seti:
+  train :  5945 görüntü  (arac=6851, insan=3611, engel=7384, zemin_hasari=639)
+  valid :   838 görüntü  (arac=817, insan=450, engel=892, zemin_hasari=172)
+  test  :  3340 görüntü  (arac=12839, insan=9950, engel=8719, zemin_hasari=87)
+
+-> 00_hazir_veri\engel  (data.yaml, kaynaklar.csv, sinif_sayilari.csv)

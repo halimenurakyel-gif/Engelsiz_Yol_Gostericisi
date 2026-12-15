@@ -1,10 +1,12 @@
 """
-Eğitilmiş bir YOLO segmentasyon modelini veri setinin TEST bölümünde değerlendirir
+Eğitilmiş bir YOLO modelini (segmentasyon ya da kutu/engel) veri setinin TEST bölümünde değerlendirir
 ve sonuçları 08_sonuclar/<ad>/ozet.csv dosyasına yazar.
 
 Kullanım (Anaconda Prompt, "conda activate yolo", proje ana dizini):
     python 06_kod/degerlendir.py --ad tactile_y11n --veri 00_hazir_veri/tactile
     python 06_kod/degerlendir.py --model yol/best.pt --veri 00_hazir_veri/tactile --ad deneme
+    # Açık veriyle eğitilen engel modelini SAHA test güzergâhında ölçmek (sonuç ayrı klasöre):
+    python 06_kod/degerlendir.py --ad engel_y11n --veri 04_etiketli/saha_engel --sonuc-ad engel_y11n_saha
 """
 
 import argparse
@@ -35,18 +37,29 @@ def degerlendir(agirlik: Path, yaml_yolu: Path, ad: str, imgsz: int = 640, ek_bi
         "degerlendirme_bolumu": bolum,
         "kutu_mAP50": round(float(m.box.map50), 4),
         "kutu_mAP50_95": round(float(m.box.map), 4),
-        "maske_mAP50": round(float(m.seg.map50), 4),
-        "maske_mAP50_95": round(float(m.seg.map), 4),
-        "maske_precision": round(float(m.seg.mp), 4),
-        "maske_recall": round(float(m.seg.mr), 4),
-        "cikarim_ms_goruntu": round(float(m.speed.get("inference", 0)), 2),
+        "kutu_precision": round(float(m.box.mp), 4),
+        "kutu_recall": round(float(m.box.mr), 4),
     }
+    seg = getattr(m, "seg", None)          # yalnızca segmentasyon modellerinde var
+    if seg is not None:
+        sonuc.update({
+            "maske_mAP50": round(float(seg.map50), 4),
+            "maske_mAP50_95": round(float(seg.map), 4),
+            "maske_precision": round(float(seg.mp), 4),
+            "maske_recall": round(float(seg.mr), 4),
+        })
+    sonuc["cikarim_ms_goruntu"] = round(float(m.speed.get("inference", 0)), 2)
     cikti = Path("08_sonuclar") / ad
     cikti.mkdir(parents=True, exist_ok=True)
     with open(cikti / "ozet.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(sonuc))
         w.writeheader()
         w.writerow(sonuc)
+    with open(cikti / "sinif_basari.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["sinif", "kutu_AP50", "kutu_AP50_95"])
+        for i, c in enumerate(m.box.ap_class_index):
+            w.writerow([m.names[int(c)], round(float(m.box.ap50[i]), 4), round(float(m.box.ap[i]), 4)])
 
     print("\n===== SONUÇ =====")
     for k, v in sonuc.items():
@@ -61,11 +74,16 @@ def main():
     ap.add_argument("--ad", required=True, help="Deney adı")
     ap.add_argument("--model", help="best.pt yolu (verilmezse deney adına göre aranır)")
     ap.add_argument("--imgsz", type=int, default=640)
+    ap.add_argument("--sonuc-ad", help="Sonuçların yazılacağı ad (verilmezse --ad; eğitim sonucunun üzerine yazmamak için)")
     a = ap.parse_args()
 
     agirlik = Path(a.model) if a.model else agirlik_bul(a.ad)
     print(f"Model: {agirlik}")
-    degerlendir(agirlik, Path(a.veri) / "data_duzeltilmis.yaml", a.ad, a.imgsz)
+    yaml_yolu = Path(a.veri) / "data_duzeltilmis.yaml"
+    if not yaml_yolu.exists():               # saha verisi gibi egit.py'den geçmemiş klasörler için
+        from egit import yaml_duzelt
+        yaml_yolu = yaml_duzelt(Path(a.veri))
+    degerlendir(agirlik, yaml_yolu, a.sonuc_ad or a.ad, a.imgsz)
 
 
 if __name__ == "__main__":
