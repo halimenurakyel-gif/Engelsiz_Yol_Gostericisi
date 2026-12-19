@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Engelsiz Yol Göstericisi</title>
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yol Göstericisi">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #111; color: #fff;
+         padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  header { padding: 14px 16px 6px; }
+  h1 { font-size: 20px; margin: 0; color: #ffd400; }
+  #durum { font-size: 14px; color: #bbb; margin-top: 4px; min-height: 18px; }
+  #uyari { font-size: 28px; font-weight: 800; padding: 10px 16px; min-height: 52px; color: #ffd400; }
+  #ekran { position: relative; width: 100%; }
+  #view { width: 100%; display: block; background: #000; }
+  video { display: none; }
+  #olcum { font-size: 12px; color: #9ad; padding: 6px 16px; font-variant-numeric: tabular-nums; }
+  .ayarlar { padding: 8px 16px; display: grid; gap: 10px; }
+  .ayarlar label { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+  button, .dosya { font-size: 22px; font-weight: 700; padding: 18px; border-radius: 14px; border: 0; width: 100%; }
+  #baslat { background: #ffd400; color: #111; }
+  #durdur { background: #ff3b30; color: #fff; display: none; }
+  .dosya { background: #333; color: #fff; text-align: center; display: block; }
+  .dosya input { display: none; }
+  #kopyala { background: #333; color: #fff; font-size: 16px; padding: 12px; }
+  body.calisiyor #durdur { display: block; }
+  body.calisiyor #baslat, body.calisiyor .dosya { display: none; }
+  input[type=range] { flex: 1; }
+  footer { font-size: 12px; color: #777; padding: 12px 16px 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Engelsiz Yol Göstericisi</h1>
+  <div id="durum" aria-live="polite">Başlatmak için düğmeye dokunun.</div>
+</header>
+<div id="uyari" aria-live="assertive"></div>
+<div id="ekran"><canvas id="view" aria-label="Kamera görüntüsü"></canvas></div>
+<video id="video" playsinline muted></video>
+<div id="olcum"></div>
+<div class="ayarlar">
+  <button id="baslat">Kamerayla başlat</button>
+  <label class="dosya">Videoyla dene<input id="dosya" type="file" accept="video/*"></label>
+  <button id="durdur">Durdur</button>
+  <label><input id="ses" type="checkbox" checked> Sesli uyarı</label>
+  <label><input id="sirali" type="checkbox"> Modelleri sırayla çalıştır (daha hızlı)</label>
+  <label><input id="webgpu" type="checkbox" checked> WebGPU kullan (varsa)</label>
+  <label>Güven eşiği <input id="conf" type="range" min="0.15" max="0.7" step="0.05" value="0.35"></label>
+  <button id="csv" style="background:#333;color:#fff;font-size:16px;padding:12px;">Ölçümleri indir (CSV)</button>
+  <button id="kopyala">Hız ölçümünü kopyala</button>
+</div>
+<footer>YZM209 Sayısal Görüntü İşleme · Samsun Üniversitesi · Modeller cihazda çalışır, görüntü hiçbir yere gönderilmez.</footer>
+<script>window.ORT_VERSION = "1.20.1";</script>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

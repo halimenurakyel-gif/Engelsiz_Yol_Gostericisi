@@ -1,0 +1,21 @@
+{
+  "imgsz": 320,
+  "yuzey": {
+    "file": "yuzey_320.onnx",
+    "names": {
+      "0": "yuzey"
+    },
+    "mb": 11.56,
+    "proto": 80
+  },
+  "engel": {
+    "file": "engel_320.onnx",
+    "names": {
+      "0": "arac",
+      "1": "insan",
+      "2": "engel",
+      "3": "zemin_hasari"
+    },
+    "mb": 10.54
+  }
+}

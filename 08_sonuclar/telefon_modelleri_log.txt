@@ -1,0 +1,150 @@
+Ultralytics 8.4.225  Python-3.12.16 torch-2.14.1+cu130 CPU (12th Gen Intel Core i5-12450HX)
+YOLO11n-seg summary (fused): 114 layers, 2,849,467 parameters, 0 gradients, 2.4 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'runs\segment\07_modeller\birlesik_y11n\weights\best.pt' with input shape (1, 3, 320, 320) BCHW and output shape(s) ((1, 37, 2100), (1, 32, 80, 80)) (5.8 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.23.2 opset 17...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.100...
+[34m[1mONNX:[0m export success  8.5s, saved as 'runs\segment\07_modeller\birlesik_y11n\weights\best.onnx' (11.0 MB)
+
+Export complete (11.2s)
+Results saved to [1mC:\Users\Admin\Desktop\Engelsiz_Yol_Gostericisi\runs\segment\07_modeller\birlesik_y11n\weights\best.onnx[0m
+Predict:         yolo predict task=segment model=runs\segment\07_modeller\birlesik_y11n\weights\best.onnx imgsz=320 
+Validate:        yolo val task=segment model=runs\segment\07_modeller\birlesik_y11n\weights\best.onnx imgsz=320 data=00_hazir_veri\birlesik\data_duzeltilmis.yaml 
+Visualize:       https://netron.app
+Loading docs\models\yuzey_320.onnx for ONNX Runtime inference...
+[31m[1mrequirements:[0m Ultralytics requirement ['onnxruntime-gpu[cuda]'] not found, attempting AutoUpdate...
+WARNING Retry 1/2 failed: Command '['C:\\Users\\Admin\\anaconda3\\envs\\yolo\\python.exe', '-m', 'pip', 'install', '--no-cache-dir', 'onnxruntime-gpu[cuda]']' returned non-zero exit status 1.
+WARNING Retry 2/2 failed: Command '['C:\\Users\\Admin\\anaconda3\\envs\\yolo\\python.exe', '-m', 'pip', 'install', '--no-cache-dir', 'onnxruntime-gpu[cuda]']' returned non-zero exit status 1.
+WARNING [31m[1mrequirements:[0m  Command '['C:\\Users\\Admin\\anaconda3\\envs\\yolo\\python.exe', '-m', 'pip', 'install', '--no-cache-dir', 'onnxruntime-gpu[cuda]']' returned non-zero exit status 1.
+Collecting onnxruntime-gpu[cuda]
+  Downloading onnxruntime_gpu-1.32.0-cp312-cp312-win_amd64.whl.metadata (6.4 kB)
+Requirement already satisfied: flatbuffers in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime-gpu[cuda]) (26.12.11)
+Requirement already satisfied: numpy>=1.21.6 in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime-gpu[cuda]) (2.5.4)
+Requirement already satisfied: packaging in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime-gpu[cuda]) (26.3)
+Requirement already satisfied: protobuf>=4.25.8 in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime-gpu[cuda]) (7.37.0)
+Requirement already satisfied: nvidia-cuda-nvrtc~=13.0 in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime-gpu[cuda]) (13.5.79)
+Requirement already satisfied: nvidia-cuda-runtime~=13.0 in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime-gpu[cuda]) (13.5.76)
+Collecting nvidia-cufft~=12.0 (from onnxruntime-gpu[cuda])
+  Downloading nvidia_cufft-12.5.0.65-py3-none-win_amd64.whl.metadata (925 bytes)
+Collecting nvidia-curand~=10.0 (from onnxruntime-gpu[cuda])
+  Downloading nvidia_curand-10.4.5.76-py3-none-win_amd64.whl.metadata (607 bytes)
+Requirement already satisfied: nvidia-nvjitlink in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from nvidia-cufft~=12.0->onnxruntime-gpu[cuda]) (13.5.79)
+Downloading onnxruntime_gpu-1.32.0-cp312-cp312-win_amd64.whl (157.8 MB)
+   ---------------------------------------- 157.8/157.8 MB 378.8 kB/s  0:04:55
+Downloading nvidia_cufft-12.5.0.65-py3-none-win_amd64.whl (165.6 MB)
+   ---------------------------------------- 165.6/165.6 MB 444.2 kB/s  0:05:49
+Downloading nvidia_curand-10.4.5.76-py3-none-win_amd64.whl (77.2 MB)
+   -------------                            26.0/77.2 MB 242.6 kB/s eta 0:03:32
+WARNING: Connection interrupted while downloading.
+WARNING: Attempting to resume incomplete download (26.0 MB/77.2 MB, attempt 1)
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Attempting to resume incomplete download (26.0 MB/77.2 MB, attempt 2)
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Attempting to resume incomplete download (26.0 MB/77.2 MB, attempt 3)
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Attempting to resume incomplete download (26.0 MB/77.2 MB, attempt 4)
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Attempting to resume incomplete download (26.0 MB/77.2 MB, attempt 5)
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno 11001] getaddrinfo failed)")': /packages/49/96/71bef818c70455998976d4d45e1d270e1d231e65fa849c681564600ec2fd/nvidia_curand-10.4.5.76-py3-none-win_amd64.whl
+ERROR: Could not install packages due to an OSError: [WinError 32] Dosya başka bir işlem tarafından kullanıldığından bu işlem dosyaya erişemiyor: 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pip-unpack-sjexutdd\\nvidia_curand-10.4.5.76-py3-none-win_amd64.whl'
+Consider using the `--user` option or check the permissions.
+
+
+Using ONNX Runtime 1.32.0 with CPUExecutionProvider
+WARNING CUDA requested but CUDAExecutionProvider not available. Using CPU...
+yuzey: yuzey_320.onnx (11.56 MB) sınıflar={0: 'yuzey'} -> ONNX tahmini çalıştı
+Ultralytics 8.4.225  Python-3.12.16 torch-2.14.1+cu130 CPU (12th Gen Intel Core i5-12450HX)
+YOLO11n summary (fused): 101 layers, 2,597,780 parameters, 0 gradients, 1.6 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'runs\detect\07_modeller\engel_y11n\weights\best.pt' with input shape (1, 3, 320, 320) BCHW and output shape(s) (1, 8, 2100) (5.3 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.23.2 opset 17...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.100...
+[34m[1mONNX:[0m export success  4.3s, saved as 'runs\detect\07_modeller\engel_y11n\weights\best.onnx' (10.1 MB)
+
+Export complete (6.3s)
+Results saved to [1mC:\Users\Admin\Desktop\Engelsiz_Yol_Gostericisi\runs\detect\07_modeller\engel_y11n\weights\best.onnx[0m
+Predict:         yolo predict task=detect model=runs\detect\07_modeller\engel_y11n\weights\best.onnx imgsz=320 
+Validate:        yolo val task=detect model=runs\detect\07_modeller\engel_y11n\weights\best.onnx imgsz=320 data=00_hazir_veri\engel\data_duzeltilmis.yaml 
+Visualize:       https://netron.app
+Loading docs\models\engel_320.onnx for ONNX Runtime inference...
+[31m[1mrequirements:[0m Ultralytics requirement ['onnxruntime-gpu[cuda]'] not found, attempting AutoUpdate...
+WARNING Retry 1/2 failed: Command '['C:\\Users\\Admin\\anaconda3\\envs\\yolo\\python.exe', '-m', 'pip', 'install', '--no-cache-dir', 'onnxruntime-gpu[cuda]']' returned non-zero exit status 1.
+WARNING Retry 2/2 failed: Command '['C:\\Users\\Admin\\anaconda3\\envs\\yolo\\python.exe', '-m', 'pip', 'install', '--no-cache-dir', 'onnxruntime-gpu[cuda]']' returned non-zero exit status 1.
+WARNING [31m[1mrequirements:[0m  Command '['C:\\Users\\Admin\\anaconda3\\envs\\yolo\\python.exe', '-m', 'pip', 'install', '--no-cache-dir', 'onnxruntime-gpu[cuda]']' returned non-zero exit status 1.
+Collecting onnxruntime-gpu[cuda]
+  Downloading onnxruntime_gpu-1.32.0-cp312-cp312-win_amd64.whl.metadata (6.4 kB)
+Requirement already satisfied: flatbuffers in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime-gpu[cuda]) (26.12.11)
+Requirement already satisfied: numpy>=1.21.6 in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime-gpu[cuda]) (2.5.4)
+Requirement already satisfied: packaging in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime-gpu[cuda]) (26.3)
+Requirement already satisfied: protobuf>=4.25.8 in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime-gpu[cuda]) (7.37.0)
+Requirement already satisfied: nvidia-cuda-nvrtc~=13.0 in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime-gpu[cuda]) (13.5.79)
+Requirement already satisfied: nvidia-cuda-runtime~=13.0 in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from onnxruntime-gpu[cuda]) (13.5.76)
+Collecting nvidia-cufft~=12.0 (from onnxruntime-gpu[cuda])
+  Downloading nvidia_cufft-12.5.0.65-py3-none-win_amd64.whl.metadata (925 bytes)
+Collecting nvidia-curand~=10.0 (from onnxruntime-gpu[cuda])
+  Downloading nvidia_curand-10.4.5.76-py3-none-win_amd64.whl.metadata (607 bytes)
+Requirement already satisfied: nvidia-nvjitlink in C:\Users\Admin\anaconda3\envs\yolo\Lib\site-packages (from nvidia-cufft~=12.0->onnxruntime-gpu[cuda]) (13.5.79)
+Downloading onnxruntime_gpu-1.32.0-cp312-cp312-win_amd64.whl (157.8 MB)
+   ---------------------------            114.0/157.8 MB 432.7 kB/s eta 0:01:42
+WARNING: Connection interrupted while downloading.
+WARNING: Attempting to resume incomplete download (114.0 MB/157.8 MB, attempt 1)
+Resuming download onnxruntime_gpu-1.32.0-cp312-cp312-win_amd64.whl (114.0 MB/157.8 MB)
+   ---------------------------------------- 157.8/157.8 MB 1.2 MB/s  0:00:31
+Downloading nvidia_cufft-12.5.0.65-py3-none-win_amd64.whl (165.6 MB)
+   ---------------------------------------- 165.6/165.6 MB 1.0 MB/s  0:02:48
+Downloading nvidia_curand-10.4.5.76-py3-none-win_amd64.whl (77.2 MB)
+   ---------------------------------------- 77.2/77.2 MB 2.6 MB/s  0:00:29
+Installing collected packages: onnxruntime-gpu, nvidia-curand, nvidia-cufft
+ERROR: Could not install packages due to an OSError: [WinError 5] Erişim engellendi: 'C:\\Users\\Admin\\anaconda3\\envs\\yolo\\Lib\\site-packages\\onnxruntime\\capi\\onnxruntime_providers_shared.dll'
+Consider using the `--user` option or check the permissions.
+
+
+
+Using ONNX Runtime 1.32.0 with CPUExecutionProvider
+WARNING CUDA requested but CUDAExecutionProvider not available. Using CPU...
+engel: engel_320.onnx (10.54 MB) sınıflar={0: 'arac', 1: 'insan', 2: 'engel', 3: 'zemin_hasari'} -> ONNX tahmini çalıştı
+{
+  "imgsz": 320,
+  "yuzey": {
+    "file": "yuzey_320.onnx",
+    "names": {
+      "0": "yuzey"
+    },
+    "mb": 11.56,
+    "proto": 80
+  },
+  "engel": {
+    "file": "engel_320.onnx",
+    "names": {
+      "0": "arac",
+      "1": "insan",
+      "2": "engel",
+      "3": "zemin_hasari"
+    },
+    "mb": 10.54
+  }
+}
+
+-> docs\models
