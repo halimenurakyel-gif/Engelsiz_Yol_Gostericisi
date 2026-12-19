@@ -18,6 +18,7 @@ let backend = "?";
 // Saha ölçümü: her kare ve her uyarı kaydedilir, "Ölçümleri indir (CSV)" ile dışa aktarılır.
 // ses_ms = kare yakalandı -> ses başladı (H2 ölçütü: <= 500 ms)
 const kayit = [];
+const TUTMA_MS = 500;      // yüzey maskesinin kayıptan sonra korunma süresi
 let basla = 0;
 
 // ---------- konuşma ----------
@@ -107,8 +108,13 @@ async function step() {
     const o = await yuzey.run({ [yuzey.inputNames[0]]: input });
     const det = o[yuzey.outputNames[0]], pro = o[yuzey.outputNames[1]];
     const N = det.dims[2], nm = pro.dims[1], P = pro.dims[2];
-    const d = nms(decode(det.data, N, 1, $("conf").valueAsNumber, nm), 0.5, 8);
-    lastSurf = { mask: masksUnion(d, pro.data, nm, P, S), P };
+    // Yüzey için eşik, engel eşiğinden 0,10 düşük (gri/aşınmış yüzeyde güven 0,3 civarında gidip geliyor)
+    const confY = Math.max(0.15, $("conf").valueAsNumber - 0.10);
+    const d = nms(decode(det.data, N, 1, confY, nm), 0.5, 8);
+    // Zamansal yumuşatma: yüzey tek bir karede kaybolursa son maske TUTMA_MS boyunca korunur (titremeyi önler)
+    const tNow = performance.now();
+    if (d.length) { lastSurf = { mask: masksUnion(d, pro.data, nm, P, S), P, at: tNow }; }
+    else if (!lastSurf.mask || tNow - (lastSurf.at || 0) > TUTMA_MS) { lastSurf = { mask: null, P, at: lastSurf.at }; }
     times.yuzey.push(performance.now() - ty);
   }
   if (runE) {
@@ -131,6 +137,7 @@ async function step() {
     : { coverage: 0, bandCoverage: 0, offset: 0, top: 1 };
   const obs = analyzeObstacles(lastObs, info.engel.names, lb);
   for (const o of obs) o.onSurface = onSurface(o, lastSurf.mask, lastSurf.P, S);
+  state.now = performance.now();
   const k = decide(surf, obs, state);
   if (k && k.text) { uyari.textContent = k.text; say(k.text, k.priority, false, tCap); }
   else if (k) uyari.textContent = "Yüzey üzerindesiniz";

@@ -67,11 +67,12 @@ export function decide(surf, obs, state) {
       return { key: "zemin", text: `Dikkat, önünüzde ${ad}`, priority: 2 };
     return { key: "engel_" + front.name, text: `Dikkat, ${front.veryNear ? "çok yakında" : "önünüzde"}${yon} ${ad}`, priority: 3 };
   }
+  // "Görünmüyor" uyarısı ancak yüzey en az 1 saniye boyunca hiç görülmezse verilir (kare sayısından bağımsız)
   if (surf.coverage < 0.004) {
-    state.lostFrames = (state.lostFrames || 0) + 1;
-    return state.lostFrames >= 4 ? { key: "yok", text: "Sarı yüzey görünmüyor", priority: 1 } : null;
+    if (!state.lostSince) state.lostSince = state.now || 0;
+    return (state.now || 0) - state.lostSince >= 1000 ? { key: "yok", text: "Sarı yüzey görünmüyor", priority: 1 } : null;
   }
-  state.lostFrames = 0;
+  state.lostSince = 0;
   if (surf.bandCoverage < 0.01)
     return { key: "ileride", text: `Sarı yüzey ileride${surf.offset < -0.3 ? ", solda" : surf.offset > 0.3 ? ", sağda" : ""}`, priority: 1 };
   if (surf.top > 0.55)
